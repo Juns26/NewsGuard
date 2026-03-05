@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsGuard Pro | Transformer AI Truth Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Load FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="dashboard-container">
+        <header>
+            <i class="fa-solid fa-shield-halved logo-icon"></i>
+            <h1>NewsGuard <span>Pro</span></h1>
+            <p>Powered by DistilRoBERTa Transformers</p>
+        </header>
+
+        <form id="url-form">
+            <div class="input-wrapper">
+                <i class="fa-solid fa-link input-icon"></i>
+                <input type="url" id="news-url" placeholder="Paste article URL here..." required autocomplete="off">
+                <button type="submit" id="analyze-btn"><i class="fa-solid fa-bolt"></i> Analyze</button>
+            </div>
+        </form>
+
+        <div id="loader" class="hidden">
+            <div class="cyber-spinner"></div>
+            <p>Initializing Transformer Models... Extracting Semantics...</p>
+        </div>
+
+        <div id="result-wrapper" class="hidden">
+            <div class="main-card glass-panel" id="status-card">
+                <div class="status-header">
+                    <h2 id="result-title">Analyzing...</h2>
+                    <div class="badge" id="result-badge">...</div>
+                </div>
+
+                <div class="confidence-section">
+                    <div class="confidence-labels">
+                        <span>AI Confidence Score</span>
+                        <strong id="confidence-text">--%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="confidence-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2col">
+                <div class="glass-panel summary-panel">
+                    <h3><i class="fa-solid fa-file-lines"></i> AI Summary</h3>
+                    <h4 id="article-title" class="article-title">---</h4>
+                    <p id="article-summary" class="summary-text"></p>
+                    <div class="word-count">Analysed <span id="word-count-val">0</span> words</div>
+                </div>
+
+                <div class="glass-panel news-panel">
+                    <h3><i class="fa-solid fa-newspaper"></i> Alternative Perspectives</h3>
+                    <p class="subtext">Similar articles found online:</p>
+                    <ul id="related-news-list" class="news-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
